@@ -1,0 +1,16 @@
+# Secrets and Session files
+credentials.json
+pancake_state.json
+error.png
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Playwright
+test-results/
+playwright-report/

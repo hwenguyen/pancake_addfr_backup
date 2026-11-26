@@ -47,7 +47,7 @@ def process_via_pancake(phone_number, source, nhu_cau):
                 except:
                     pass
                 browser.close()
-                return False
+                return "AUTH_EXPIRED"
 
             # --- CẤU HÌNH PANCAKE ---
             TARGET_DASHBOARD = "Eztech Consultant"
@@ -244,20 +244,28 @@ def main():
         nhu_cau = row[5].strip() if len(row) > 5 else ""
         
         if phone and (not status or status == "Lỗi Timeout"): # Nếu có SĐT và cột Trạng thái đang trống hoặc bị Lỗi Timeout
-            # Tạm thời bỏ qua nguồn ezexcel-dung-thu
+            # Tạm thời bỏ qua các nguồn không kết bạn (Excel dùng thử, Học Excel, Hội viên...)
             SKIP_SOURCES = [
                 "ezexcel-dung-thu",
                 "ezexcel-dung-thu | zalo/zalo/zalo",
                 "ezhoadon-dung-thu",
                 "ezexcel-dung-thu | chatgpt.com",
                 "hoi-vien",
+                "Học Excel - tải file miễn phí",
+                "Học Excel",
+                "hoc-excel",
+                "học excel",
             ]
             
-            # Tự động bỏ qua nếu nguồn trùng khớp hoặc bắt đầu bằng các từ khóa trên
-            if any(source == s or source.startswith(s) for s in SKIP_SOURCES):
-                continue
-
-            if source in SKIP_SOURCES:
+            # Tự động bỏ qua nếu nguồn trùng khớp, bắt đầu bằng từ khóa hoặc chứa "học excel" / "hoc excel"
+            source_lower = source.lower()
+            if (
+                any(source == s or source.startswith(s) for s in SKIP_SOURCES)
+                or any(source_lower.startswith(s.lower()) for s in SKIP_SOURCES)
+                or "học excel" in source_lower
+                or "hoc excel" in source_lower
+                or "hoc-excel" in source_lower
+            ):
                 continue
                 
             has_new_numbers = True
@@ -268,6 +276,11 @@ def main():
             for attempt in range(1, max_retries + 1):
                 success = process_via_pancake(phone, source, nhu_cau)
                 
+                # Nếu hết hạn phiên đăng nhập thì dừng toàn bộ ngay lập tức, tránh ghi đè sai và tốn phút
+                if success == "AUTH_EXPIRED":
+                    print("🛑 DỪNG TIẾN TRÌNH: Phiên đăng nhập Pancake đã hết hạn! Vui lòng lấy pancake_state.json mới và cập nhật GitHub Secret.")
+                    return
+
                 # Nếu server sập thì thoát luôn toàn bộ tiến trình, không làm phiền tiếp
                 if success == "SERVER_ERROR":
                     print("🛑 Server Pancake đang gặp sự cố (502/504). Dừng đợt chạy này để bảo vệ số phút!")
