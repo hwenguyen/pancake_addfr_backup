@@ -63,7 +63,9 @@ def process_via_pancake(phone_number, source, nhu_cau):
                 "service:dao-tao": "Chào bạn, cảm ơn bạn đã quan tâm đến dịch vụ đào tạo của Eztech. Mình xin phép kết bạn để gửi bạn thông tin chi tiết nhé!",
                 "qua-tang-file-aio": "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về bộ file AIO miễn phí bên mình nhé!",
                 "qua-tang-prompt-ai": "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về bộ file prompt AI miễn phí bên mình nhé!",
-                "Landing khóa AI cho Kế toán" : "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về khoá học AI dành riêng cho kế toán bên mình nhé!"
+                "Landing khóa AI nâng cao cho Kế toán" : "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về khoá học AI dành riêng cho kế toán bên mình nhé!",
+                "Landing khóa AI cơ bản cho Kế toán" : "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về khoá học AI dành riêng cho kế toán bên mình nhé!"
+
             }
             
             # Lấy kịch bản dựa vào tên nguồn trong sheet, nếu nguồn lạ thì dùng câu mặc định
