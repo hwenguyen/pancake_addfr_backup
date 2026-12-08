@@ -1,6 +1,7 @@
 # Secrets and Session files
 credentials.json
 pancake_state.json
+pancake_api_trace.json
 error.png
 
 # Python
