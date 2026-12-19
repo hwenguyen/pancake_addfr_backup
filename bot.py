@@ -26,7 +26,7 @@ MESSAGE_TEMPLATES = {
     "Landing khóa AI nâng cao cho Kế toán": "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về khoá học AI dành riêng cho kế toán bên mình nhé!",
     "Landing khóa AI cơ bản cho Kế toán": "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để gửi bạn thông tin về khoá học AI dành riêng cho kế toán bên mình nhé!",
 }
-DEFAULT_MESSAGE = "Chào bạn, mình là Eztech Consultant. Mình xin phép kết bạn để trao đổi chi tiết hơn về dịch vụ bên mình nhé ạ!"
+DEFAULT_MESSAGE = "Chào bạn, mình là Minh - DA consultant bên EzTech Academy, mình kết bạn để tư vấn thêm cho bạn về các khóa đào tạo mà bạn đang quan tâm, bạn accept mình nhé"
 
 SKIP_SOURCES = [
     "ezexcel-dung-thu",
